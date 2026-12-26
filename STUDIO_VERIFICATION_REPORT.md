@@ -38,7 +38,7 @@ The real-browser Playwright integration suite (`studio/tests/e2e/studio.spec.ts`
 
 ## 4. Publication Verification (`v0.5.0-preview.1`, 2026-12-27)
 
-Run after the corrections listed in [CHANGELOG.md](CHANGELOG.md), on source commit `99e97683c44fd2cc2c0d9d59b7255aa6377e4be3`. The JSON files in `studio/test-results/` come from the local run below and supersede the `R1` copies.
+Run after the corrections listed in [CHANGELOG.md](CHANGELOG.md), on source commit `99e97683c44fd2cc2c0d9d59b7255aa6377e4be3`. The JSON files in `studio/test-results/` come from the later `v0.5.0-preview.2` local run in section 5.
 
 | Check | Where | Result |
 | :--- | :--- | :--- |
@@ -50,5 +50,18 @@ Run after the corrections listed in [CHANGELOG.md](CHANGELOG.md), on source comm
 | [GitHub Actions run 51995560446](https://github.com/AshwinVibhuti-1509/NUMERION/actions/runs/51995560446) | Ubuntu | All 3 jobs passed: Python `3.12` and `3.13` (`290 passed` each, NumPy `2.5.5`) and Studio |
 | Playwright E2E against https://numerion-studio.vercel.app | Live | `1 passed`: Pyodide `0.29.5` started, 19/19 entry points matched the native fixture |
 | Wheel served by the live site | Live | SHA-256 `c1227fbed0409d9720c6b1026bb27ae6270669e7d4c83328128c0e258ff2e129`, unchanged |
+
+These results do not close any open M05-R2 library release-verification gate.
+
+## 5. Formula Fix Verification (`v0.5.0-preview.2`, 2026-12-27)
+
+Run on source commit `acaba20dd5789a4e12c1bc33f7b1369e410cc722`, which corrects three Applied Science formulas and adds a formula-rendering test that fails on the previous source.
+
+| Check | Where | Result |
+| :--- | :--- | :--- |
+| Typecheck, build, Vitest, Pyodide compatibility, bridge regressions | Local | Passed (Vitest `12/12`) |
+| Ruff and pytest | Local | `289 passed, 1 skipped` |
+| Playwright E2E | Local and live (https://numerion-studio.vercel.app) | `2 passed` in each |
+| [GitHub Actions run 51997249649](https://github.com/AshwinVibhuti-1509/NUMERION/actions/runs/51997249649) | Ubuntu | All 3 jobs passed |
 
 These results do not close any open M05-R2 library release-verification gate.
