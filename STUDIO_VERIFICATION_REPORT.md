@@ -1,6 +1,6 @@
 # NUMERION Studio Verification Report (`NU-STUDIO-M01-R1`)
 
-**Scope Notice:** This report records verification of **NUMERION Studio** (`1.0.0-preview.1`, revision `R1`) and its Pyodide Web Worker integration against the frozen `NUMERION` (`0.5.0.dev0`) wheel. It is distinct from NUMERION Python library release verification (`NUMERION-M05-R2`), whose partial verification limitations remain unchanged and are documented in [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md). Remote GitHub Actions CI workflows (`.github/workflows/ci.yml`) are configured for Python `3.12`/`3.13` and Playwright E2E, but have **not yet been executed remotely on GitHub**.
+**Scope Notice:** This report records verification of **NUMERION Studio** (`1.0.0-preview.1`, revision `R1`) and its Pyodide Web Worker integration against the frozen `NUMERION` (`0.5.0.dev0`) wheel. It is distinct from NUMERION Python library release verification (`NUMERION-M05-R2`), whose partial verification limitations remain unchanged and are documented in [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md). Sections 1–3 record the `R1` handoff verification; section 4 records the later publication run.
 
 ## 1. Verification Environments
 
@@ -35,3 +35,20 @@ The real-browser Playwright integration suite (`studio/tests/e2e/studio.spec.ts`
    - **Synthetic Sensor Calibration:** Verified `bisect` inversion, `NumerionValidationError` extrapolation guard, and rendered Plotly calibration curves.
    - **Lumped 4-Node Thermal Network:** Verified steady-state die temperature, RK4 `4000` RHS evaluations, and rendered Plotly transient curves.
 7. **Benchmarks, Academy, Worker Recovery, Themes & Mobile Lab Checks:** Verified `gaussian_solve_rhs1_n512` omission, `learning/exercises/EXERCISES.md`, worker termination/recovery + re-execution, Light/Dark theme persistence across reload, keyboard Tab focus, and `390×844` mobile zero horizontal overflow on **both** the Home page and active Laboratory controls & Plotly plots.
+
+## 4. Publication Verification (`v0.5.0-preview.1`, 2026-12-27)
+
+Run after the corrections listed in [CHANGELOG.md](CHANGELOG.md), on source commit `99e97683c44fd2cc2c0d9d59b7255aa6377e4be3`. The JSON files in `studio/test-results/` come from the local run below and supersede the `R1` copies.
+
+| Check | Where | Result |
+| :--- | :--- | :--- |
+| TypeScript typecheck and production build | Local | Passed |
+| Vitest | Local | `12/12` passed, including 2 new worker-initialization recovery tests that fail on the `R1` source |
+| Pyodide compatibility and bridge regressions | Local | Passed |
+| Playwright E2E | Local | `1 passed` |
+| Ruff and pytest | Local (Windows 11, Python `3.13.17`, NumPy `2.5.5`) | `289 passed, 1 skipped` |
+| [GitHub Actions run 51995560446](https://github.com/AshwinVibhuti-1509/NUMERION/actions/runs/51995560446) | Ubuntu | All 3 jobs passed: Python `3.12` and `3.13` (`290 passed` each, NumPy `2.5.5`) and Studio |
+| Playwright E2E against https://numerion-studio.vercel.app | Live | `1 passed`: Pyodide `0.29.5` started, 19/19 entry points matched the native fixture |
+| Wheel served by the live site | Live | SHA-256 `c1227fbed0409d9720c6b1026bb27ae6270669e7d4c83328128c0e258ff2e129`, unchanged |
+
+These results do not close any open M05-R2 library release-verification gate.

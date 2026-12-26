@@ -1,6 +1,6 @@
 # NUMERION Studio — Static Hosting & Deployment Preparation
 
-> **Publication Status:** Deployment configurations and production builds for both root (`/`) and `/NUMERION/` subpath layouts have been verified locally, but **nothing has been published or deployed publicly** as part of `NU-STUDIO-M01-R1`.
+> **Publication Status:** The Studio is deployed on Vercel at https://numerion-studio.vercel.app (project `numerion-studio`) as a development preview. The GitHub Pages workflow is prepared and its `/NUMERION/` build is verified, but it has not been deployed.
 
 NUMERION Studio is a static single-page application (React 19 + TypeScript + Vite) that runs the unmodified, frozen Python wheel (`numerion-0.5.0.dev0-py3-none-any.whl`) inside a dedicated browser Web Worker via Pyodide WebAssembly (`pyodide@0.29.5`, Python `3.13.2`, NumPy `2.2.5`).
 
@@ -47,6 +47,6 @@ A static configuration is provided at `studio/vercel.json`:
 
 1. Import the `NUMERION` repository in Vercel.
 2. Set **Root Directory** to `studio`.
-3. Leave **Framework Preset** as `Vite`, **Build Command** as `npm run build`, and **Output Directory** as `dist` (all declared in `studio/vercel.json`).
+3. Leave **Framework Preset** as `Vite`, **Install Command** as `npm ci`, **Build Command** as `npm run build`, and **Output Directory** as `dist` (all declared in `studio/vercel.json`).
 4. Ensure `VITE_BASE_PATH` is unset (defaults to `/`).
 5. `studio/vercel.json` configures SPA rewrites while excluding `/assets/*` and `/wheels/*` so the frozen `.whl` binary is served directly with immutable caching.

@@ -2,7 +2,9 @@
 
 **NUMERION** (`0.5.0-dev` / PEP 440 `0.5.0.dev0`) is an educational numerical methods and scientific computation library in pure Python + NumPy, paired with **NUMERION Studio** (`1.0.0-preview.1`) — an interactive, browser-based scientific laboratory that executes the actual frozen NUMERION Python wheel inside a dedicated Pyodide Web Worker.
 
-> **Development Status:** The 10-file NUMERION numerical core is accepted and frozen (byte-identical to `NUMERION-M03-R2`). M05-R2 library release verification remains partial (see [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)), and remote GitHub Actions CI workflows have not yet been executed on GitHub. NUMERION is **not** a 1.0 production release and is not a replacement for NumPy, SciPy, or certified engineering solver suites.
+**Live application:** [numerion-studio.vercel.app](https://numerion-studio.vercel.app) (development preview; the first run downloads the Pyodide runtime from the jsDelivr CDN)
+
+> **Development Status:** The 10-file NUMERION numerical core is accepted and frozen (byte-identical to `NUMERION-M03-R2`). M05-R2 library release verification remains partial (see [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)); passing [GitHub Actions CI](https://github.com/AshwinVibhuti-1509/NUMERION/actions/runs/51995560446) does not close its open gates. NUMERION is **not** a 1.0 production release and is not a replacement for NumPy, SciPy, or certified engineering solver suites.
 
 ![NUMERION Studio Home (Dark Theme)](docs/screenshots/01_home_dark.png)
 
@@ -145,8 +147,8 @@ See [BUILD_AND_LAUNCH.md](BUILD_AND_LAUNCH.md) for subpath builds and [docs/DEPL
 ## Verification, Source Preservation & Known Limitations
 
 - **Source Preservation:** All 10 frozen M03-R2 computational files in `src/numerion/` remain byte-identical, and `studio/public/wheels/numerion-0.5.0.dev0-py3-none-any.whl` matches the authoritative M05-R2 wheel SHA-256. See [SOURCE_PRESERVATION_REPORT.md](SOURCE_PRESERVATION_REPORT.md).
-- **Studio Verification (`NU-STUDIO-M01-R1`):** Pyodide `0.29.5` (Python `3.13.2`, NumPy `2.2.5`) compatibility, native-fixture parity across all 19 entry points, Vitest (`10/10`), root & `/NUMERION/` builds, and real-browser Playwright E2E (`1 passed (19.8s)`) are documented in [STUDIO_VERIFICATION_REPORT.md](STUDIO_VERIFICATION_REPORT.md).
-- **Known Limitations:** Retained M05-R2 Python verification gaps (Python `3.12`, NumPy `2.1.x`, OS-level network denial, `gaussian_solve_rhs1_n512` omission), default CDN dependency, and remote CI status are disclosed in [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) and [LIMITATIONS.md](LIMITATIONS.md).
+- **Studio Verification (`NU-STUDIO-M01-R1`):** Pyodide `0.29.5` (Python `3.13.2`, NumPy `2.2.5`) compatibility, native-fixture parity across all 19 entry points, Vitest (`12/12`), root & `/NUMERION/` builds, and real-browser Playwright E2E, run both locally and against the live deployment, are documented in [STUDIO_VERIFICATION_REPORT.md](STUDIO_VERIFICATION_REPORT.md).
+- **Known Limitations:** Retained M05-R2 Python verification gaps (Python `3.12`, NumPy `2.1.x`, OS-level network denial, `gaussian_solve_rhs1_n512` omission), the default CDN dependency, and the scope of the remote CI runs are disclosed in [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) and [LIMITATIONS.md](LIMITATIONS.md).
 - **AI Assistance Disclosure:** See [AI_DISCLOSURE.md](AI_DISCLOSURE.md).
 
 ## License
