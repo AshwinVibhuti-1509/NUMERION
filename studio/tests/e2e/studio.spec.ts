@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 const SCREENSHOT_DIR = path.resolve("../docs/screenshots");
 fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
@@ -17,6 +17,16 @@ function expectClose(actual: number, expected: number, absTol: number, relTol: n
   const diff = Math.abs(actual - expected);
   const bound = Math.max(absTol, relTol * Math.abs(expected));
   expect(diff, `${label}: actual=${actual}, expected=${expected}`).toBeLessThanOrEqual(bound);
+}
+
+/** Fails if any visible KaTeX formula shows raw LaTeX command names or a KaTeX error. */
+async function expectFormulasRendered(page: Page, label: string) {
+  const formulas = page.locator(".katex-html");
+  await expect(formulas.first(), `${label}: no formula rendered`).toBeVisible();
+  for (const text of await formulas.allTextContents()) {
+    expect(text, `${label}: raw LaTeX in formula`).not.toMatch(/frac|quad|times|text|circ|sum|lambda|mathcal|\\/);
+  }
+  await expect(page.locator(".katex-error"), `${label}: KaTeX error`).toHaveCount(0);
 }
 
 test.describe("NUMERION Studio — Real Browser & Pyodide Integration", () => {
@@ -207,5 +217,24 @@ test.describe("NUMERION Studio — Real Browser & Pyodide Integration", () => {
     await expect(page.locator(".js-plotly-plot").first()).toBeVisible();
     const labOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(labOverflow).toBeLessThanOrEqual(2);
+  });
+
+  test("Every formula renders without raw LaTeX command names", async ({ page }) => {
+    await page.goto("/");
+    await expectFormulasRendered(page, "home");
+    await page.getByTestId("nav-labs").click();
+    for (const lab of ["roots", "integration", "linalg", "interpolation", "ode", "stability"]) {
+      await page.getByTestId(`lab-tab-${lab}`).click();
+      await expectFormulasRendered(page, lab);
+    }
+    await page.getByTestId("nav-applied").click();
+    await expectFormulasRendered(page, "applied-rc");
+    await expect(page.locator(".katex-html .mfrac")).toHaveCount(3);
+    await page.getByTestId("tab-case-sensor").click();
+    await expectFormulasRendered(page, "applied-sensor");
+    await page.getByTestId("tab-case-thermal").click();
+    await expectFormulasRendered(page, "applied-thermal");
+    await page.getByTestId("nav-academy").click();
+    await expectFormulasRendered(page, "academy");
   });
 });

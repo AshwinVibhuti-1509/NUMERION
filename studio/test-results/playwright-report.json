@@ -113,7 +113,7 @@
         {
           "title": "NUMERION Studio — Real Browser & Pyodide Integration",
           "file": "studio.spec.ts",
-          "line": 22,
+          "line": 32,
           "column": 6,
           "specs": [
             {
@@ -132,12 +132,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 18100,
+                      "duration": 25064,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-26T19:13:39.565Z",
+                      "startTime": "2026-12-26T19:28:32.382Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -147,7 +147,41 @@
               ],
               "id": "64bdea7002f9c9cea9f4-b1e7d343c461a293f394",
               "file": "studio.spec.ts",
-              "line": 23,
+              "line": 33,
+              "column": 3
+            },
+            {
+              "title": "Every formula renders without raw LaTeX command names",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1333,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T19:28:57.645Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "64bdea7002f9c9cea9f4-ef23cedbc38ed4d2ea0d",
+              "file": "studio.spec.ts",
+              "line": 222,
               "column": 3
             }
           ]
@@ -157,9 +191,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-26T19:13:39.211Z",
-    "duration": 18668.931,
-    "expected": 1,
+    "startTime": "2026-12-26T19:28:31.653Z",
+    "duration": 27447.927,
+    "expected": 2,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

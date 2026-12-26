@@ -108,7 +108,7 @@ export function AppliedSciencePage({ theme }: { theme: ThemeMode }) {
         <div className="lab-workspace">
           <div className="panel controls-stack">
             <h3>Case Study 01 — RC Discharge</h3>
-            <MathFormula tex="\\frac{dV}{dt} = -\\frac{V}{RC}, \\quad E(t) = \\frac{1}{2}CV(t)^2" display />
+            <MathFormula tex="\frac{dV}{dt} = -\frac{V}{RC}, \quad E(t) = \frac{1}{2}CV(t)^2" display />
             <div className="field-row">
               <div className="field-group">
                 <label className="field-label" htmlFor="rc-r">Resistance R (Ω)</label>
@@ -267,7 +267,7 @@ export function AppliedSciencePage({ theme }: { theme: ThemeMode }) {
         <div className="lab-workspace">
           <div className="panel controls-stack">
             <h3>Case Study 02 — Sensor Calibration</h3>
-            <MathFormula tex="V(T) = 0.5 + 0.01 T + 2\\times 10^{-5} T^2, \\quad T \\in [0, 100]\\,^\\circ\\text{C}" display />
+            <MathFormula tex="V(T) = 0.5 + 0.01 T + 2\times 10^{-5} T^2, \quad T \in [0, 100]\,^\circ\text{C}" display />
             <div className="field-group">
               <label className="field-label" htmlFor="sen-n">Calibration Nodes (3–21)</label>
               <input id="sen-n" type="number" min={3} max={21} value={sNodes} onChange={(e) => setSNodes(Number(e.target.value))} />
@@ -343,7 +343,7 @@ export function AppliedSciencePage({ theme }: { theme: ThemeMode }) {
         <div className="lab-workspace">
           <div className="panel controls-stack">
             <h3>Case Study 03 — Lumped Thermal Network</h3>
-            <MathFormula tex="G T = q + g_{\\text{amb}} T_{\\text{amb}}, \\quad C \\frac{dT}{dt} = q + g_{\\text{amb}} T_{\\text{amb}} - G T" display />
+            <MathFormula tex="G T = q + g_{\text{amb}} T_{\text{amb}}, \quad C \frac{dT}{dt} = q + g_{\text{amb}} T_{\text{amb}} - G T" display />
             <div className="field-row">
               <div className="field-group">
                 <label className="field-label" htmlFor="th-die">Die Load q₀ (W)</label>

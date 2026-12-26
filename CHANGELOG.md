@@ -1,3 +1,10 @@
+## `v0.5.0-preview.2` — Formula Rendering Fix (2026-12-27)
+
+A development preview, not a 1.0 release. The numerical package files, bundled wheel and retained M05-R2 limitations are unchanged.
+
+### Fixed
+- **Applied Science formulas:** the RC circuit, sensor calibration and thermal network formulas showed raw LaTeX command names because of doubled backslashes. They now render correctly, and a new Playwright test checks the displayed formulas on the Home, Laboratories, Applied Science and Academy pages. Computed results were not affected.
+
 ## `v0.5.0-preview.1` — Public Development Preview (2026-12-27)
 
 A development preview, not a 1.0 release. All eleven `src/numerion/` package files and the bundled wheel are unchanged, and every M05-R2 release-verification limitation in `KNOWN_LIMITATIONS.md` is retained.
