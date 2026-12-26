@@ -1,0 +1,43 @@
+{
+  "pyodide_version": "0.29.5",
+  "python_version": "3.13.2",
+  "numpy_version": "2.2.5",
+  "numerion_version": "0.5.0.dev0",
+  "compatibility_satisfied": true,
+  "entry_points_verified": 19,
+  "results": {
+    "bisect_root": 1.4142135623715149,
+    "newton_root": 1.4142135623730951,
+    "secant_root": 1.4142135623730951,
+    "trapezoidal_sin": 1.9999588764792147,
+    "simpson_sin": 2.0000000006764718,
+    "lu_solution": [
+      1,
+      1,
+      1
+    ],
+    "gaussian_solution": [
+      1,
+      1,
+      1
+    ],
+    "forward_backward_solution": [
+      1,
+      1,
+      1
+    ],
+    "barycentric_0p75": 0.5624999999999999,
+    "euler_end": 0.36603234127322953,
+    "rk2_end": 0.3678856187161921,
+    "rk4_end": 0.36787944120235555,
+    "absolute_error": 1.5802914532514478e-12,
+    "relative_error": 1.1174348028452426e-12,
+    "convergence_order": [
+      2.0000000000000004,
+      2.0000000000000004
+    ],
+    "residual_max": 0,
+    "normalized_backward_error": 0
+  },
+  "wheel_sha256": "c1227fbed0409d9720c6b1026bb27ae6270669e7d4c83328128c0e258ff2e129"
+}

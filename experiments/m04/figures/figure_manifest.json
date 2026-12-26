@@ -1,0 +1,476 @@
+{
+  "numerion_version": "0.5.0.dev0",
+  "numerion_file": "src/numerion/__init__.py",
+  "python_version": "3.13.17",
+  "matplotlib_version": "3.11.2",
+  "numpy_version": "2.5.5",
+  "figure_count": 15,
+  "elapsed_seconds": 16.915,
+  "figures": [
+    {
+      "source_experiment": "Notebook 01 / Root Finding Laboratory",
+      "methods": [
+        "bisect",
+        "newton",
+        "secant"
+      ],
+      "parameters": {
+        "f": "cos(x) - x",
+        "bracket": [
+          0.0,
+          1.0
+        ],
+        "atol": 1e-12
+      },
+      "data_source": "Live NUMERION RootTraceEntry histories",
+      "id": "fig01_root_convergence",
+      "outputs": [
+        {
+          "filename": "fig01_root_convergence.png",
+          "format": "png",
+          "size_bytes": 80043,
+          "sha256": "97b68890fc37ac51428e1b8b487516add1980b1a9ebaeb1dc6ec5c92fe8ea02e"
+        },
+        {
+          "filename": "fig01_root_convergence.svg",
+          "format": "svg",
+          "size_bytes": 63275,
+          "sha256": "6df57333df6fdc36f26e51e3084ff868ccde516eed521a6b7903951526f4e08c"
+        }
+      ],
+      "status": "GENERATED"
+    },
+    {
+      "source_experiment": "Notebook 01 / Root Finding Laboratory",
+      "methods": [
+        "bisect"
+      ],
+      "parameters": {
+        "bracket": [
+          0.0,
+          1.0
+        ],
+        "iterations_shown": 14
+      },
+      "data_source": "Live NUMERION BisectionResult trace",
+      "id": "fig02_bisection_brackets",
+      "outputs": [
+        {
+          "filename": "fig02_bisection_brackets.png",
+          "format": "png",
+          "size_bytes": 69893,
+          "sha256": "c9921a41a88be44eafadcc80f88b794682c51f37f5537c9c9931f09d88c157d1"
+        }
+      ],
+      "status": "GENERATED"
+    },
+    {
+      "source_experiment": "Notebook 02 / Numerical Integration Laboratory",
+      "methods": [
+        "trapezoidal",
+        "simpson",
+        "BarycentricInterpolator"
+      ],
+      "parameters": {
+        "integrand": "sin(x)",
+        "interval": [
+          0.0,
+          3.141592653589793
+        ],
+        "n": 4
+      },
+      "data_source": "Analytical integrand and NUMERION quadratic panels",
+      "id": "fig03_quadrature_geometry",
+      "outputs": [
+        {
+          "filename": "fig03_quadrature_geometry.png",
+          "format": "png",
+          "size_bytes": 99409,
+          "sha256": "3f4ed0bed5591115203c4cea77cdf4868bdd826f24080f865df19e88a16f01da"
+        }
+      ],
+      "status": "GENERATED"
+    },
+    {
+      "source_experiment": "Notebook 02 / Numerical Integration Laboratory",
+      "methods": [
+        "trapezoidal",
+        "simpson"
+      ],
+      "parameters": {
+        "integrand": "exp(x)",
+        "interval": [
+          0.0,
+          1.0
+        ],
+        "n_list": [
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256
+        ]
+      },
+      "data_source": "Live NUMERION trapezoidal and simpson runs",
+      "id": "fig04_quadrature_convergence",
+      "outputs": [
+        {
+          "filename": "fig04_quadrature_convergence.png",
+          "format": "png",
+          "size_bytes": 73286,
+          "sha256": "9c4625759065d8fe9b56246d4018f9ba6054ed3b9c29039167fd8f5bf9ef6576"
+        },
+        {
+          "filename": "fig04_quadrature_convergence.svg",
+          "format": "svg",
+          "size_bytes": 54203,
+          "sha256": "38c12a5971a02e0c48b57df5b38795c974a0a1891c0a18f6609ba4b92caa1ea6"
+        }
+      ],
+      "status": "GENERATED"
+    },
+    {
+      "source_experiment": "Notebook 03 / Dense Linear Algebra Laboratory",
+      "methods": [
+        "lu_factor"
+      ],
+      "parameters": {
+        "matrix_shape": [
+          4,
+          4
+        ],
+        "small_pivot": 1e-12
+      },
+      "data_source": "Live NUMERION LUFactorization arrays",
+      "id": "fig05_lu_structure",
+      "outputs": [
+        {
+          "filename": "fig05_lu_structure.png",
+          "format": "png",
+          "size_bytes": 80561,
+          "sha256": "b10b04d978f6f233df26e37e78e5c92ce1453a5caa2262ef5c1cad049c321e22"
+        }
+      ],
+      "status": "GENERATED"
+    },
+    {
+      "source_experiment": "Notebook 03 / Dense Linear Algebra Laboratory",
+      "methods": [
+        "gaussian_solve",
+        "normalized_backward_error"
+      ],
+      "parameters": {
+        "hilbert_dims": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "mpmath_dps": 60
+      },
+      "data_source": "Live NUMERION gaussian_solve vs 60-digit mpmath reference of stored H_n",
+      "id": "fig06_conditioning_errors",
+      "outputs": [
+        {
+          "filename": "fig06_conditioning_errors.png",
+          "format": "png",
+          "size_bytes": 76564,
+          "sha256": "9e52afcacb99125bb98a94c9e25790a2d00a672fbb2d3a281191a097b22b92f3"
+        },
+        {
+          "filename": "fig06_conditioning_errors.svg",
+          "format": "svg",
+          "size_bytes": 65940,
+          "sha256": "f174dd2f6be6149b1111c89155901ecb64f4d57b3f38a5ae5ea3996bab8470b2"
+        }
+      ],
+      "status": "GENERATED"
+    },
+    {
+      "source_experiment": "Notebook 04 / Polynomial Interpolation Laboratory",
+      "methods": [
+        "BarycentricInterpolator"
+      ],
+      "parameters": {
+        "function": "1/(1+25x^2)",
+        "n": 15
+      },
+      "data_source": "Live NUMERION BarycentricInterpolator",
+      "id": "fig07_interpolation_nodes",
+      "outputs": [
+        {
+          "filename": "fig07_interpolation_nodes.png",
+          "format": "png",
+          "size_bytes": 83853,
+          "sha256": "6059abc29bff0fd27c9bdf16932bc70654610976c3a62545bd6a2b57fcb3527d"
+        }
+      ],
+      "status": "GENERATED"
+    },
+    {
+      "source_experiment": "Notebook 04 / Polynomial Interpolation Laboratory",
+      "methods": [
+        "BarycentricInterpolator"
+      ],
+      "parameters": {
+        "node_counts": [
+          5,
+          9,
+          13,
+          17,
+          21,
+          25,
+          29,
+          33
+        ],
+        "sample_grid": 1001
+      },
+      "data_source": "Live NUMERION BarycentricInterpolator evaluations",
+      "id": "fig08_runge_error_growth",
+      "outputs": [
+        {
+          "filename": "fig08_runge_error_growth.png",
+          "format": "png",
+          "size_bytes": 69610,
+          "sha256": "bb851dd589a7749ebe53e5646e91fa4854ca8f32c99db10c75c3dad8481dd2a1"
+        },
+        {
+          "filename": "fig08_runge_error_growth.svg",
+          "format": "svg",
+          "size_bytes": 68639,
+          "sha256": "053123ea2900f40653aa979bec30babcaf6b0be2432e11eb432d61c0a3436c37"
+        }
+      ],
+      "status": "GENERATED"
+    },
+    {
+      "source_experiment": "Notebook 05 / Differential Equations Laboratory",
+      "methods": [
+        "euler",
+        "rk2",
+        "rk4"
+      ],
+      "parameters": {
+        "ivp": "y'=-y, y(0)=1",
+        "t_span": [
+          0.0,
+          4.0
+        ],
+        "n_steps": 8
+      },
+      "data_source": "Live NUMERION euler, rk2, rk4 trajectories",
+      "id": "fig09_ode_trajectories",
+      "outputs": [
+        {
+          "filename": "fig09_ode_trajectories.png",
+          "format": "png",
+          "size_bytes": 77427,
+          "sha256": "6e6cb8fd4c8250fe4bcb84e5ba917f16f5ffa14cf502d902b3daa175b3d806e9"
+        }
+      ],
+      "status": "GENERATED"
+    },
+    {
+      "source_experiment": "Notebook 05 & 06 / ODE Convergence and Cost",
+      "methods": [
+        "euler",
+        "rk2",
+        "rk4"
+      ],
+      "parameters": {
+        "t_span": [
+          0.0,
+          2.0
+        ],
+        "step_counts": [
+          10,
+          20,
+          40,
+          80,
+          160,
+          320
+        ]
+      },
+      "data_source": "Live NUMERION ODE solvers",
+      "id": "fig10_ode_convergence",
+      "outputs": [
+        {
+          "filename": "fig10_ode_convergence.png",
+          "format": "png",
+          "size_bytes": 92694,
+          "sha256": "ae85fe262704342cdd876a852f471b8c3a58af847ecc53c0787a572e851a5c88"
+        },
+        {
+          "filename": "fig10_ode_convergence.svg",
+          "format": "svg",
+          "size_bytes": 82595,
+          "sha256": "38b6cd0a667e17e99ab0cab3b4a96048ce18b57b1303d4cff06b1f4a03a6571f"
+        }
+      ],
+      "status": "GENERATED"
+    },
+    {
+      "source_experiment": "Notebook 06 / Numerical Stability",
+      "methods": [
+        "euler",
+        "rk2",
+        "rk4"
+      ],
+      "parameters": {
+        "grid": [
+          360,
+          360
+        ],
+        "re_range": [
+          -3.5,
+          1.0
+        ],
+        "im_range": [
+          -3.2,
+          3.2
+        ]
+      },
+      "data_source": "Sampled stability polynomial contours |R(z)| <= 1",
+      "id": "fig11_stability_regions",
+      "outputs": [
+        {
+          "filename": "fig11_stability_regions.png",
+          "format": "png",
+          "size_bytes": 69219,
+          "sha256": "6a2acbe3c1c03b7d14792b48c6141225ad5768cdb49b58803c7cdbfed89d5a1e"
+        },
+        {
+          "filename": "fig11_stability_regions.svg",
+          "format": "svg",
+          "size_bytes": 111835,
+          "sha256": "f472db309d27b7795291c71d7f93d9f278801114cf4db4c937d83509fd573025"
+        }
+      ],
+      "status": "GENERATED"
+    },
+    {
+      "source_experiment": "Notebook 05 & 06 / Harmonic Oscillator",
+      "methods": [
+        "euler",
+        "rk2",
+        "rk4"
+      ],
+      "parameters": {
+        "t_span": [
+          0.0,
+          12.566370614359172
+        ],
+        "n_steps": 120
+      },
+      "data_source": "Live NUMERION vector ODE trajectories",
+      "id": "fig12_harmonic_oscillator",
+      "outputs": [
+        {
+          "filename": "fig12_harmonic_oscillator.png",
+          "format": "png",
+          "size_bytes": 107985,
+          "sha256": "dd13cd97380fa7c6a1bd54374dcb170c70d30718ee47141b0e67f208fb7e4aa7"
+        }
+      ],
+      "status": "GENERATED"
+    },
+    {
+      "source_experiment": "Notebook 07 / Case Study 01 (RC Circuit)",
+      "methods": [
+        "euler",
+        "rk4",
+        "bisect",
+        "trapezoidal",
+        "simpson"
+      ],
+      "parameters": {
+        "R": 1000.0,
+        "C": 0.001,
+        "V0": 5.0,
+        "threshold_V": 1.0
+      },
+      "data_source": "Live NUMERION RC circuit simulation",
+      "id": "fig13_case_study_rc",
+      "outputs": [
+        {
+          "filename": "fig13_case_study_rc.png",
+          "format": "png",
+          "size_bytes": 112852,
+          "sha256": "033500f070651639202835161ba2746591188021ae435d0d2c4bcd0a285a4920"
+        },
+        {
+          "filename": "fig13_case_study_rc.svg",
+          "format": "svg",
+          "size_bytes": 105646,
+          "sha256": "912dd24e0f508f43c653e01616fc349584f7822937cc462b9f60479f9d3c265a"
+        }
+      ],
+      "status": "GENERATED"
+    },
+    {
+      "source_experiment": "Notebook 08 / Case Study 02 (Synthetic Sensor Calibration)",
+      "methods": [
+        "BarycentricInterpolator",
+        "bisect"
+      ],
+      "parameters": {
+        "domain_C": [
+          0.0,
+          100.0
+        ],
+        "v_obs": 1.15,
+        "seed": 42,
+        "sigma_V": 0.005
+      },
+      "data_source": "Synthetic analytical sensor model + deterministic seeded noise",
+      "id": "fig14_case_study_sensor",
+      "outputs": [
+        {
+          "filename": "fig14_case_study_sensor.png",
+          "format": "png",
+          "size_bytes": 116435,
+          "sha256": "772eec39e3e6cb848f04130cb8219e0192813988f3e0b84f3b5b3f59766cec09"
+        }
+      ],
+      "status": "GENERATED"
+    },
+    {
+      "source_experiment": "Notebook 09 / Case Study 03 (Thermal Network)",
+      "methods": [
+        "lu_factor",
+        "lu_solve",
+        "rk4"
+      ],
+      "parameters": {
+        "T_amb_C": 25.0,
+        "horizon_s": 120.0,
+        "rk4_steps": 2400
+      },
+      "data_source": "Live NUMERION LU steady-state and RK4 transient simulation",
+      "id": "fig15_case_study_thermal",
+      "outputs": [
+        {
+          "filename": "fig15_case_study_thermal.png",
+          "format": "png",
+          "size_bytes": 100136,
+          "sha256": "570a4f60b1b46bf55bcfb6ed636286ff993e921cd2cb83e7f71399446ae52c1d"
+        },
+        {
+          "filename": "fig15_case_study_thermal.svg",
+          "format": "svg",
+          "size_bytes": 81898,
+          "sha256": "c77b8380650e0b19c2f4a324d0461abc02f6ef8212d3e07e67f19485a78454fc"
+        }
+      ],
+      "status": "GENERATED"
+    }
+  ]
+}

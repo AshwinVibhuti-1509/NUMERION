@@ -1,0 +1,16 @@
+benchmark,n,rhs_count,min_seconds,notes
+lu_factor_n64,64,20,0.003519,Single partial-pivoting LU factorization (O(n^3))
+lu_solve_2d_n64_k20,64,20,0.010461,"Reused LU with single 2D (n, 20) RHS; total with factor=0.013980s"
+lu_solve_1d_loop_n64_k20,64,20,0.101994,Reused LU with 20 sequential 1D solves; total with factor=0.105513s
+gaussian_solve_fresh_n64_k20,64,20,0.271456,Equivalent-workload 20 fresh factorizations + solves
+lu_factor_n128,128,20,0.018975,Single partial-pivoting LU factorization (O(n^3))
+lu_solve_2d_n128_k20,128,20,0.017408,"Reused LU with single 2D (n, 20) RHS; total with factor=0.036383s"
+lu_solve_1d_loop_n128_k20,128,20,0.173065,Reused LU with 20 sequential 1D solves; total with factor=0.192040s
+gaussian_solve_fresh_n128_k20,128,20,0.633793,Equivalent-workload 20 fresh factorizations + solves
+backward_sub_fast_path_n64,64,1,0.0011,Ordinary scale vectorized fast path (0% fallback rows)
+backward_sub_extreme_row_n64,64,1,0.001091,Single subnormal-diagonal row triggers exponent-balanced fallback
+barycentric_build_n50,50,0,0.000248,Barycentric weight construction (O(n^2))
+barycentric_eval_fast_n50_m10000,50,10000,0.040276,Chunked fast-path eval (0% fallback) peak_mem_kb=3959.6
+barycentric_build_n200,200,0,0.004482,Barycentric weight construction (O(n^2))
+barycentric_eval_fast_n200_m10000,200,10000,0.12694,Chunked fast-path eval (0% fallback) peak_mem_kb=3886.4
+barycentric_eval_fallback_n4_m1000,4,1000,0.110456,Extreme-scale per-query balanced fallback (100% fallback) peak_mem_kb=84.3

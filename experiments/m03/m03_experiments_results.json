@@ -1,0 +1,581 @@
+{
+  "E-M03-01_scalar_convergence": {
+    "steps": [
+      20,
+      40,
+      80,
+      160
+    ],
+    "step_sizes": [
+      0.05,
+      0.025,
+      0.0125,
+      0.00625
+    ],
+    "note": "max_sampled_errors measures the maximum over discrete grid nodes, not a continuous-domain supremum.",
+    "methods": {
+      "euler": {
+        "errors": [
+          0.06498412331462378,
+          0.033217990069073444,
+          0.016796887705707864,
+          0.008446252151267597
+        ],
+        "orders": [
+          0.9681225048125617,
+          0.983770841466964,
+          0.9918107183154905
+        ],
+        "max_sampled_errors": [
+          0.06498412331462378,
+          0.033217990069073444,
+          0.016796887705707864,
+          0.008446252151267597
+        ],
+        "max_sampled_orders": [
+          0.9681225048125617,
+          0.983770841466964,
+          0.9918107183154905
+        ],
+        "function_evaluations": [
+          20,
+          40,
+          80,
+          160
+        ]
+      },
+      "rk2": {
+        "errors": [
+          0.0010907741041599195,
+          0.000277884088068614,
+          7.012735968814354e-05,
+          1.7614342255001247e-05
+        ],
+        "orders": [
+          1.9727972232505468,
+          1.9864339103547703,
+          1.9932268076996271
+        ],
+        "max_sampled_errors": [
+          0.0010907741041599195,
+          0.000277884088068614,
+          7.012735968814354e-05,
+          1.7614342255001247e-05
+        ],
+        "max_sampled_orders": [
+          1.9727972232505468,
+          1.9864339103547703,
+          1.9932268076996271
+        ],
+        "function_evaluations": [
+          40,
+          80,
+          160,
+          320
+        ]
+      },
+      "rk4": {
+        "errors": [
+          1.3580270996627064e-07,
+          8.666189987849293e-09,
+          5.473066444494634e-10,
+          3.438405116185095e-11
+        ],
+        "orders": [
+          3.9699705938828003,
+          3.9849765885186366,
+          3.992537931701546
+        ],
+        "max_sampled_errors": [
+          1.3580270996627064e-07,
+          8.666189987849293e-09,
+          5.473066444494634e-10,
+          3.438405116185095e-11
+        ],
+        "max_sampled_orders": [
+          3.9699705938828003,
+          3.9849765885186366,
+          3.992537931701546
+        ],
+        "function_evaluations": [
+          80,
+          160,
+          320,
+          640
+        ]
+      }
+    }
+  },
+  "E-M03-02_vector_oscillator_convergence": {
+    "steps": [
+      20,
+      40,
+      80,
+      160
+    ],
+    "step_sizes": [
+      0.05,
+      0.025,
+      0.0125,
+      0.00625
+    ],
+    "note": "max_sampled_errors_inf measures the discrete grid maximum infinity-norm error.",
+    "methods": {
+      "euler": {
+        "errors_inf": [
+          0.02081377991980715,
+          0.010467120900014781,
+          0.005246933865474812,
+          0.0026266012257958327
+        ],
+        "orders": [
+          0.9916743245609912,
+          0.9963181563644772,
+          0.998277420615219
+        ],
+        "max_sampled_errors_inf": [
+          0.02081377991980715,
+          0.010467120900014781,
+          0.005246933865474812,
+          0.0026266012257958327
+        ],
+        "max_sampled_orders": [
+          0.9916743245609912,
+          0.9963181563644772,
+          0.998277420615219
+        ],
+        "function_evaluations": [
+          20,
+          40,
+          80,
+          160
+        ]
+      },
+      "rk2": {
+        "errors_inf": [
+          0.0003419597289233689,
+          8.658461125743422e-05,
+          2.178055843227167e-05,
+          5.4617854233773855e-06
+        ],
+        "orders": [
+          1.9816438936698413,
+          1.9910696927300269,
+          1.9955964025104445
+        ],
+        "max_sampled_errors_inf": [
+          0.0003419597289233689,
+          8.658461125743422e-05,
+          2.178055843227167e-05,
+          5.4617854233773855e-06
+        ],
+        "max_sampled_orders": [
+          1.9816438936698413,
+          1.9910696927300269,
+          1.9955964025104445
+        ],
+        "function_evaluations": [
+          40,
+          80,
+          160,
+          320
+        ]
+      },
+      "rk4": {
+        "errors_inf": [
+          4.2615323825323514e-08,
+          2.7019132486927333e-09,
+          1.70043201741521e-10,
+          1.0664136240734479e-11
+        ],
+        "orders": [
+          3.9793190356537242,
+          3.9900081203283047,
+          3.995062306770007
+        ],
+        "max_sampled_errors_inf": [
+          4.2615323825323514e-08,
+          2.7019132486927333e-09,
+          1.70043201741521e-10,
+          1.0664136240734479e-11
+        ],
+        "max_sampled_orders": [
+          3.9793190356537242,
+          3.9900081203283047,
+          3.995062306770007
+        ],
+        "function_evaluations": [
+          80,
+          160,
+          320,
+          640
+        ]
+      }
+    }
+  },
+  "E-M03-03_non_autonomous_and_nonlinear": {
+    "non_autonomous": {
+      "euler": {
+        "y_end": 1.2638756107738058,
+        "abs_error": 0.006794955699419569
+      },
+      "rk2": {
+        "y_end": 1.270728030151071,
+        "abs_error": 5.746367784564832e-05
+      },
+      "rk4": {
+        "y_end": 1.2706705682725117,
+        "abs_error": 1.7992862755278338e-09
+      }
+    },
+    "logistic": {
+      "euler": {
+        "y_end": 0.8819403018031763,
+        "abs_error": 0.0011432238252939708
+      },
+      "rk2": {
+        "y_end": 0.8807939162666354,
+        "abs_error": 3.1617112469239927e-06
+      },
+      "rk4": {
+        "y_end": 0.8807970778122991,
+        "abs_error": 1.655832138069968e-10
+      }
+    }
+  },
+  "E-M03-04_backward_time_reversibility": {
+    "euler": {
+      "y_forward_end": 2.7048138294215267,
+      "y_roundtrip_end": 0.990049338691372,
+      "roundtrip_error": 0.009950661308627984
+    },
+    "rk2": {
+      "y_forward_end": 2.718236862559957,
+      "y_roundtrip_end": 1.0000002500000302,
+      "roundtrip_error": 2.5000003023301076e-07
+    },
+    "rk4": {
+      "y_forward_end": 2.718281828234402,
+      "y_roundtrip_end": 1.000000000001389,
+      "roundtrip_error": 1.3888890038060708e-12
+    }
+  },
+  "E-M03-05_dahlquist_stability": {
+    "rows": [
+      {
+        "z": -1.0,
+        "h": 0.05,
+        "t_end": 0.5,
+        "euler": {
+          "y_end": 1.0925303805469053e-157,
+          "abs_y_end": 1.0925303805469053e-157,
+          "bounded_le_1": true
+        },
+        "rk2": {
+          "y_end": 0.0009765625,
+          "abs_y_end": 0.0009765625,
+          "bounded_le_1": true
+        },
+        "rk4": {
+          "y_end": 5.499366670846939e-05,
+          "abs_y_end": 5.499366670846939e-05,
+          "bounded_le_1": true
+        }
+      },
+      {
+        "z": -2.0,
+        "h": 0.1,
+        "t_end": 1.0,
+        "euler": {
+          "y_end": 1.0000000000000002,
+          "abs_y_end": 1.0000000000000002,
+          "bounded_le_1": true
+        },
+        "rk2": {
+          "y_end": 0.9999999999999997,
+          "abs_y_end": 0.9999999999999997,
+          "bounded_le_1": true
+        },
+        "rk4": {
+          "y_end": 1.69350878084303e-05,
+          "abs_y_end": 1.69350878084303e-05,
+          "bounded_le_1": true
+        }
+      },
+      {
+        "z": -2.1,
+        "h": 0.10500000000000001,
+        "t_end": 1.05,
+        "euler": {
+          "y_end": 2.593742460100001,
+          "abs_y_end": 2.593742460100001,
+          "bounded_le_1": false
+        },
+        "rk2": {
+          "y_end": 2.714080846608227,
+          "abs_y_end": 2.714080846608227,
+          "bounded_le_1": false
+        },
+        "rk4": {
+          "y_end": 5.0527971646725304e-05,
+          "abs_y_end": 5.0527971646725304e-05,
+          "bounded_le_1": true
+        }
+      },
+      {
+        "z": -2.7,
+        "h": 0.135,
+        "t_end": 1.35,
+        "euler": {
+          "y_end": 201.59939004490013,
+          "abs_y_end": 201.59939004490013,
+          "bounded_le_1": false
+        },
+        "rk2": {
+          "y_end": 774.8114974751963,
+          "abs_y_end": 774.8114974751963,
+          "bounded_le_1": false
+        },
+        "rk4": {
+          "y_end": 0.2748437085099717,
+          "abs_y_end": 0.2748437085099717,
+          "bounded_le_1": true
+        }
+      },
+      {
+        "z": -2.785,
+        "h": 0.13925,
+        "t_end": 1.3925,
+        "euler": {
+          "y_end": 328.38416320574754,
+          "abs_y_end": 328.38416320574754,
+          "bounded_le_1": false
+        },
+        "rk2": {
+          "y_end": 1614.0824409255672,
+          "abs_y_end": 1614.0824409255672,
+          "bounded_le_1": false
+        },
+        "rk4": {
+          "y_end": 0.9955836973988179,
+          "abs_y_end": 0.9955836973988179,
+          "bounded_le_1": true
+        }
+      },
+      {
+        "z": -2.9,
+        "h": 0.145,
+        "t_end": 1.45,
+        "euler": {
+          "y_end": 613.1066257800999,
+          "abs_y_end": 613.1066257800999,
+          "bounded_le_1": false
+        },
+        "rk2": {
+          "y_end": 4233.5948797411165,
+          "abs_y_end": 4233.5948797411165,
+          "bounded_le_1": false
+        },
+        "rk4": {
+          "y_end": 5.560734785472772,
+          "abs_y_end": 5.560734785472772,
+          "bounded_le_1": false
+        }
+      }
+    ],
+    "stability_vs_accuracy_euler_z_minus_1": {
+      "y_end": 0.0,
+      "exact": 0.36787944117144233,
+      "abs_error": 0.36787944117144233
+    }
+  },
+  "E-M03-06_harmonic_oscillator_energy_drift": {
+    "t_end": 62.83185307179586,
+    "n_steps": 1000,
+    "methods": {
+      "euler": {
+        "initial_energy": 0.5,
+        "final_energy": 25.711087052475033,
+        "max_energy": 25.711087052475033,
+        "energy_drift": 25.211087052475033
+      },
+      "rk2": {
+        "initial_energy": 0.5,
+        "final_energy": 0.501951978357109,
+        "max_energy": 0.501951978357109,
+        "energy_drift": 0.00195197835710903
+      },
+      "rk4": {
+        "initial_energy": 0.5,
+        "final_energy": 0.4999995729269514,
+        "max_energy": 0.5,
+        "energy_drift": -4.270730485922414e-07
+      }
+    }
+  },
+  "E-M03-07_stiff_system_step_restriction": {
+    "N=30": {
+      "h": 0.0033333333333333335,
+      "z_fast": -3.3333333333333335,
+      "euler_y1_end": 109472127630.68832,
+      "rk4_y1_end": 17124900738.036938,
+      "exact_y1_end": 3.720075976020836e-44
+    },
+    "N=50": {
+      "h": 0.002,
+      "z_fast": -2.0,
+      "euler_y1_end": 1.0000000000000047,
+      "rk4_y1_end": 1.3929555690985513e-24,
+      "exact_y1_end": 3.720075976020836e-44
+    },
+    "N=80": {
+      "h": 0.00125,
+      "z_fast": -1.25,
+      "euler_y1_end": 6.84227765783616e-49,
+      "rk4_y1_end": 1.0530768649862143e-41,
+      "exact_y1_end": 3.720075976020836e-44
+    }
+  },
+  "E-M03-08_finite_time_blowup": {
+    "caveat": "The exact IVP y'=y^2, y(0)=1 blows up at t=1. Finite numerical states computed at t > 1 are NOT valid approximations to the original IVP; this experiment demonstrates delayed detection of non-finite arithmetic, not reliable mathematical blowup localization.",
+    "euler": {
+      "success": false,
+      "termination_reason": "non_finite_derivative",
+      "steps_taken": 113,
+      "function_evaluations": 114,
+      "last_valid_t": 1.13,
+      "last_valid_y": 3.52084096499639e+173
+    },
+    "rk2": {
+      "success": false,
+      "termination_reason": "non_finite_derivative",
+      "steps_taken": 105,
+      "function_evaluations": 211,
+      "last_valid_t": 1.05,
+      "last_valid_y": 1.6384821652753606e+247
+    },
+    "rk4": {
+      "success": false,
+      "termination_reason": "non_finite_derivative",
+      "steps_taken": 102,
+      "function_evaluations": 409,
+      "last_valid_t": 1.02,
+      "last_valid_y": 4.775177630748605e+173
+    }
+  },
+  "E-M03-09_extreme_scale_integrity": {
+    "case_big_dt_tiny_y_end": 10.0,
+    "case_tiny_k_huge_dt_y_end": 1.0,
+    "case_symmetric_wide_span_end_t": 1e+308,
+    "distorted_grid_rejected": true,
+    "nu_d039_recovered_y1": -5e-324,
+    "nu_d039_expected_minus_ulp": -5e-324,
+    "nu_d039_evals": 2,
+    "nu_d040a_recovered_y1": 0.6666666666666666,
+    "nu_d040a_evals": 4,
+    "nu_d040b_unrepresentable_rejected": true,
+    "nu_d040b_evals_before_reject": 4,
+    "nu_d041a_fraction_underflow_rejected": true,
+    "nu_d041b_endpoint_collapse_rejected": true,
+    "nu_d041b_callbacks_invoked": 0
+  },
+  "E-M03-10_exact_recurrence_stages": {
+    "ivp": "y' = t^2 + y^2, y(0) = 1, h = 0.5",
+    "fraction_reference": {
+      "euler": "3/2",
+      "rk2_midpoint": "29/16",
+      "heun_contrast": "15/8",
+      "rk4": "103433873/50331648"
+    },
+    "computed": {
+      "euler": 1.5,
+      "rk2": 1.8125,
+      "rk4": 2.0550464193026228
+    },
+    "abs_error_vs_fraction": {
+      "euler": 0.0,
+      "rk2": 0.0,
+      "rk4": 4.440892098500626e-16
+    },
+    "recorded_stages_t_y_k": {
+      "euler": [
+        [
+          0.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "rk2": [
+        [
+          0.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.25,
+          1.25,
+          1.625
+        ]
+      ],
+      "rk4": [
+        [
+          0.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.25,
+          1.25,
+          1.625
+        ],
+        [
+          0.25,
+          1.40625,
+          2.0400390625
+        ],
+        [
+          0.5,
+          2.02001953125,
+          4.33047890663147
+        ]
+      ]
+    }
+  },
+  "E-M03-11_equal_evaluation_budget": {
+    "budget_evaluations": 400,
+    "ivp": "y' = y, y(0)=1 on [0, 1]",
+    "methods": {
+      "euler": {
+        "n_steps": 400,
+        "function_evaluations": 400,
+        "endpoint_error": 0.0033900840777545405,
+        "max_sampled_error": 0.0033900840777545405,
+        "runtime_ms": 2.734
+      },
+      "rk2": {
+        "n_steps": 200,
+        "function_evaluations": 400,
+        "endpoint_error": 1.1283762659353158e-05,
+        "max_sampled_error": 1.1283762659353158e-05,
+        "runtime_ms": 2.8724
+      },
+      "rk4": {
+        "n_steps": 100,
+        "function_evaluations": 400,
+        "endpoint_error": 2.2464297089186402e-10,
+        "max_sampled_error": 2.2464297089186402e-10,
+        "runtime_ms": 3.4327
+      }
+    }
+  },
+  "E-M03-12_stability_boundary_mpmath": {
+    "mpmath_dps": 50,
+    "z_star_exact_str": "-2.7852935634052816235297591897686825",
+    "z_star_float64": -2.785293563405282,
+    "inside_z": -2.78529,
+    "inside_abs_y10": 0.9999462765710346,
+    "outside_z": -2.7853,
+    "outside_abs_y10": 1.000097048125194,
+    "caveats": "Boundary stability (|R(z*)| = 1) does not imply asymptotic decay; binary64 boundary evaluation is approximate near z*; scalar Dahlquist amplification does not preclude transient growth in nonnormal vector systems."
+  }
+}

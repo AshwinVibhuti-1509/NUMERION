@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+dist/
+build/
+
+# Node / Studio
+studio/node_modules/
+studio/dist/
+studio/playwright-report/
+studio/tsconfig.tsbuildinfo
+studio/test-results/.last-run.json
+
+# OS / Machine-specific caches
+Microsoft/
+studio/Microsoft/
+.DS_Store
+Thumbs.db
+
+# Local deployment link and secrets
+.vercel/
+.env
+.env.*

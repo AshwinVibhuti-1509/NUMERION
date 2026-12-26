@@ -1,0 +1,107 @@
+[
+  {
+    "benchmark": "lu_factor_n64",
+    "n": 64,
+    "rhs_count": 20,
+    "min_seconds": 0.003519,
+    "notes": "Single partial-pivoting LU factorization (O(n^3))"
+  },
+  {
+    "benchmark": "lu_solve_2d_n64_k20",
+    "n": 64,
+    "rhs_count": 20,
+    "min_seconds": 0.010461,
+    "notes": "Reused LU with single 2D (n, 20) RHS; total with factor=0.013980s"
+  },
+  {
+    "benchmark": "lu_solve_1d_loop_n64_k20",
+    "n": 64,
+    "rhs_count": 20,
+    "min_seconds": 0.101994,
+    "notes": "Reused LU with 20 sequential 1D solves; total with factor=0.105513s"
+  },
+  {
+    "benchmark": "gaussian_solve_fresh_n64_k20",
+    "n": 64,
+    "rhs_count": 20,
+    "min_seconds": 0.271456,
+    "notes": "Equivalent-workload 20 fresh factorizations + solves"
+  },
+  {
+    "benchmark": "lu_factor_n128",
+    "n": 128,
+    "rhs_count": 20,
+    "min_seconds": 0.018975,
+    "notes": "Single partial-pivoting LU factorization (O(n^3))"
+  },
+  {
+    "benchmark": "lu_solve_2d_n128_k20",
+    "n": 128,
+    "rhs_count": 20,
+    "min_seconds": 0.017408,
+    "notes": "Reused LU with single 2D (n, 20) RHS; total with factor=0.036383s"
+  },
+  {
+    "benchmark": "lu_solve_1d_loop_n128_k20",
+    "n": 128,
+    "rhs_count": 20,
+    "min_seconds": 0.173065,
+    "notes": "Reused LU with 20 sequential 1D solves; total with factor=0.192040s"
+  },
+  {
+    "benchmark": "gaussian_solve_fresh_n128_k20",
+    "n": 128,
+    "rhs_count": 20,
+    "min_seconds": 0.633793,
+    "notes": "Equivalent-workload 20 fresh factorizations + solves"
+  },
+  {
+    "benchmark": "backward_sub_fast_path_n64",
+    "n": 64,
+    "rhs_count": 1,
+    "min_seconds": 0.0011,
+    "notes": "Ordinary scale vectorized fast path (0% fallback rows)"
+  },
+  {
+    "benchmark": "backward_sub_extreme_row_n64",
+    "n": 64,
+    "rhs_count": 1,
+    "min_seconds": 0.001091,
+    "notes": "Single subnormal-diagonal row triggers exponent-balanced fallback"
+  },
+  {
+    "benchmark": "barycentric_build_n50",
+    "n": 50,
+    "rhs_count": 0,
+    "min_seconds": 0.000248,
+    "notes": "Barycentric weight construction (O(n^2))"
+  },
+  {
+    "benchmark": "barycentric_eval_fast_n50_m10000",
+    "n": 50,
+    "rhs_count": 10000,
+    "min_seconds": 0.040276,
+    "notes": "Chunked fast-path eval (0% fallback) peak_mem_kb=3959.6"
+  },
+  {
+    "benchmark": "barycentric_build_n200",
+    "n": 200,
+    "rhs_count": 0,
+    "min_seconds": 0.004482,
+    "notes": "Barycentric weight construction (O(n^2))"
+  },
+  {
+    "benchmark": "barycentric_eval_fast_n200_m10000",
+    "n": 200,
+    "rhs_count": 10000,
+    "min_seconds": 0.12694,
+    "notes": "Chunked fast-path eval (0% fallback) peak_mem_kb=3886.4"
+  },
+  {
+    "benchmark": "barycentric_eval_fallback_n4_m1000",
+    "n": 4,
+    "rhs_count": 1000,
+    "min_seconds": 0.110456,
+    "notes": "Extreme-scale per-query balanced fallback (100% fallback) peak_mem_kb=84.3"
+  }
+]

@@ -1,0 +1,37 @@
+# NUMERION Studio Verification Report (`NU-STUDIO-M01-R1`)
+
+**Scope Notice:** This report records verification of **NUMERION Studio** (`1.0.0-preview.1`, revision `R1`) and its Pyodide Web Worker integration against the frozen `NUMERION` (`0.5.0.dev0`) wheel. It is distinct from NUMERION Python library release verification (`NUMERION-M05-R2`), whose partial verification limitations remain unchanged and are documented in [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md). Remote GitHub Actions CI workflows (`.github/workflows/ci.yml`) are configured for Python `3.12`/`3.13` and Playwright E2E, but have **not yet been executed remotely on GitHub**.
+
+## 1. Verification Environments
+
+- **Host Machine:** Windows 11, Node `v24.11.1`, npm `11.6.2`, Git `2.54.0`, Playwright Chromium `161.0.8219.4`
+- **Native Python Reference Environment (M05-R2 & Fixture Generation):** Python `3.13.17`, NumPy `2.5.5` (M05-R2 suite: `289 passed, 0 failed, 1 skipped` across `290` tests)
+- **Browser Pyodide Runtime:** Pyodide `0.29.5` (Python `3.13.2`, NumPy `2.2.5`)
+- **Authoritative NUMERION Wheel:** `numerion-0.5.0.dev0-py3-none-any.whl` (`53,363` bytes, SHA-256 `c1227fbed0409d9720c6b1026bb27ae6270669e7d4c83328128c0e258ff2e129`)
+
+## 2. Gate-by-Gate Verification Summary
+
+| Gate | Command / Script | Status | Evidence & Observed Outcome |
+| :--- | :--- | :---: | :--- |
+| **Gate 1: Pyodide Compatibility** | `node scripts/verify_pyodide_compat.mjs` | **PASS** | Pyodide `0.29.5`, Python `3.13.2`, NumPy `2.2.5`, NUMERION `0.5.0.dev0`, **19/19** public entry points verified. Evidence: `studio/test-results/pyodide_compat_report.json`. |
+| **Gate 2: Bridge Regressions & Native Fixture Parity** | `node scripts/verify_bridge_regressions.mjs` | **PASS** | All `17` result fields across all `19` NUMERION entry points matched `studio/tests/fixtures/native_numerion_reference.json` within justified IEEE-754 tolerances; verified `NS-D001` (`step_or_enclosure` + FD eval separation), `NS-D003` (all 5 RC reproductions), and `NS-D004` (harmonic oscillator 2D vector $\ell_2$/$\ell_\infty$ errors). Evidence: `studio/test-results/bridge_regression_report.json`. |
+| **Gate 3: TypeScript Typecheck** | `npm run typecheck` | **PASS** | `tsc --noEmit` exited with code `0` and `0` errors. |
+| **Gate 4: Unit Tests (Vitest)** | `npx vitest run --reporter=json --outputFile=test-results/vitest-report.json` | **PASS** | **10/10** tests passed (`0` failed): 6 expression/resource-limit validation tests (`validation.test.ts`) + 4 `NumerionWorkerManager` lifecycle reliability tests (`workerManager.test.ts` covering CDN failure, init timeout, init cancellation, retry, mid-run crash, and stale-worker isolation). Evidence: `studio/test-results/vitest-report.json`. |
+| **Gate 5: Production Builds (Root & Subpath)** | `VITE_BASE_PATH=/ npm run build` & `VITE_BASE_PATH=/NUMERION/ npm run build` | **PASS** | Root build (`7.85s`) and `/NUMERION/` subpath build (`7.70s`) both succeeded (`exit_code: 0`), emitting `dist/assets/numerion.worker-*.js` and `dist/wheels/numerion-0.5.0.dev0-py3-none-any.whl` with correct base-path asset references. |
+| **Gate 6: Real-Browser E2E (Playwright)** | `npm run test:e2e` (`scripts/run_e2e.mjs`) | **PASS** | Exited cleanly with `exit_code: 0` (`1 passed (19.8s)`) on Windows 11 with zero server-teardown hang; complete sanitized machine-readable report written to `studio/test-results/playwright-report.json`. |
+| **Gate 7: Frozen Core & Archive Audit** | `pack_studio_handoff.py` | **PASS** | All **10/10** frozen M03-R2 computational files byte-identical; bundled wheel SHA-256 verified; `MANIFEST.txt` included in `SHA256SUMS.txt`; zero machine caches or local user paths in public evidence. |
+
+## 3. Real-Browser Playwright E2E Coverage Verified
+
+The real-browser Playwright integration suite (`studio/tests/e2e/studio.spec.ts`) verified:
+
+1. **Live Pyodide + NUMERION Runtime Boot:** Confirmed `Pyodide 0.29.5`, `Py 3.13`, `NumPy 2.2`, `NUMERION 0.5.0.dev0`.
+2. **Full 19-Entry-Point Native Fixture Comparison:** Parsed live JSON output from `verify-19-output` and compared all `17` result fields against independently generated native Python fixtures (`studio/tests/fixtures/native_numerion_reference.json`) using justified IEEE-754 tolerances (`1e-12` abs / `1e-11` rel / `1e-14` residual).
+3. **Lab 01 — Root Finding (`NS-D001`):** Verified non-null `step_or_enclosure`, bisection `bracket`, `half-width`, and `enclosure`, Newton/Secant `last |Δx|`, custom omitted-derivative finite-difference notice (`FD f-evals`), and `ResourceLimitError` (`maxIter = 999 > 500`).
+4. **Labs 02, 03, 04, 06:** Verified odd-$n$ Simpson `NumerionValidationError`, `SingularMatrixError`, Hilbert conditioning, extrapolation `NumerionValidationError`, and Dahlquist `UNSTABLE`/`STABLE` transitions.
+5. **Lab 05 — Differential Equations (`NS-D004`):** Verified harmonic oscillator full 2D vector $\ell_2$ and per-component `[x(t) Position, v(t) Velocity]` error reporting plus blow-up `PREFIX ONLY`.
+6. **All Three Applied Science Case Studies (`NS-D003` + `NS-D005`):**
+   - **RC Circuit:** Verified default stable run (`Threshold Diagnostic (ok)`), stiff/unstable run (`R=10, C=0.0001` → `trajectory_unstable_or_unresolved`), and invalid zero-resistance run (`R=0` → `NumerionValidationError`).
+   - **Synthetic Sensor Calibration:** Verified `bisect` inversion, `NumerionValidationError` extrapolation guard, and rendered Plotly calibration curves.
+   - **Lumped 4-Node Thermal Network:** Verified steady-state die temperature, RK4 `4000` RHS evaluations, and rendered Plotly transient curves.
+7. **Benchmarks, Academy, Worker Recovery, Themes & Mobile Lab Checks:** Verified `gaussian_solve_rhs1_n512` omission, `learning/exercises/EXERCISES.md`, worker termination/recovery + re-execution, Light/Dark theme persistence across reload, keyboard Tab focus, and `390×844` mobile zero horizontal overflow on **both** the Home page and active Laboratory controls & Plotly plots.

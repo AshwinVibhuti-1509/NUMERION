@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "pyodide_version": "0.29.5",
+  "native_fixture_fields_compared": 17,
+  "ns_d001_root_trace_verified": true,
+  "ns_d001_newton_fd_eval_separation_verified": true,
+  "ns_d003_rc_reproductions_verified": {
+    "r100_c0p001": "ok",
+    "r10_c0p0001_stiff_unstable": "trajectory_unstable_or_unresolved",
+    "zero_input_rejected": true,
+    "threshold_outside_interval": "outside_simulated_interval"
+  },
+  "ns_d004_harmonic_vector_l2_verified": true
+}

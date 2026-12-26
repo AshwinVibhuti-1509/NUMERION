@@ -1,0 +1,32 @@
+# NUMERION Known Limitations (M02 — `0.2.0-dev`)
+
+1. **Dense Real `float64` Only**: `linalg`, `interpolation`, and matrix `analysis` utilities operate exclusively on dense finite real IEEE-754 `float64` arrays. Complex matrices, sparse storage, and extended-precision types are out of scope for M02.
+2. **Partial Pivoting Worst-Case Growth**: Partial pivoting bounds multipliers by $1$, but worst-case pivot growth $\rho = 2^{n-1}$ (Wilkinson matrix) remains possible in theory; complete or rook pivoting is not implemented.
+3. **Ill-Conditioned Systems**: High condition numbers ($\kappa_\infty(A) \gtrsim 10^{16}$, e.g. Hilbert $n \ge 12$) limit forward accuracy in float64 even when backward error is $O(u)$. Iterative refinement is not part of M02.
+4. **Equidistant High-Degree Interpolation**: Barycentric evaluation is forward stable for well-conditioned node sets, but high-degree interpolation on equidistant nodes suffers mathematically from Runge's phenomenon regardless of evaluation formula.
+5. **Scope Exclusions**: Matrix inverses, determinants, eigenproblems, SVD, QR, Cholesky, iterative linear solvers, least squares, splines, multivariate interpolation, adaptive quadrature, ODE solvers (M03), and C++/GPU backends are intentionally excluded from M02.
+
+## M02-R1, M02-R2 & M02-R3 Documented Numerical Boundaries
+
+- **Subnormal LU multipliers and inexact normal/subnormal-boundary Schur products rejected (`NU-D026`, `NU-D034`, `NU-D037`)**: Matrices whose elimination requires nonzero multipliers `|m| < 2**-1022` (~`2.225e-308`) or produces consequential zero-flushed or inexact Schur-complement products at or below the binary64 normal/subnormal boundary (`|m * p| <= sys.float_info.min`, including subnormal values rounded upward to `sys.float_info.min`) cannot be represented accurately in reusable binary64 `L`/`U` storage and raise `NumerionNumericalError` rather than returning a silently corrupted factorization or a spurious `SingularMatrixError`. Exact representable smallest-normal and subnormal Schur products remain supported.
+- **Triangular-solve stored binary64 intermediate limits (`NU-D027`, `NU-D035`, `NU-D037`, `NU-D038`)**: Exponent-balanced row accumulation avoids spurious intermediate overflow and underflow within a single recurrence, but does not eliminate arbitrary floating-point cancellation or provide universally exact binary64 solutions across multi-row or two-stage solves. Because each solved component is stored in binary64, nonzero intermediate values that underflow to `0.0` (including on the vectorized fast path when `rhs != 0.0`) or round inexactly at or below the normal/subnormal boundary (`|val| <= sys.float_info.min`) before feeding a later recurrence or backward substitution raise `NumerionNumericalError`. Legitimate mathematical zeros and exact representable smallest-normal/subnormal intermediates remain preserved.
+- **Scalar vs. batch interpolation tolerances (`NU-D029`, `NU-D036`)**: Exact node hits return `values[j]` bit-for-bit in both scalar and batch calls, and batch-induced false node hits are eliminated. On ordinary non-node queries, scalar and vectorized batch evaluation agree within standard floating-point rounding tolerances (ordinary 1–2 ULP differences may occur due to operation ordering, e.g. `0.46010159610906265` vs. `0.46010159610906276` at `-0.6618181818181819` on `np.linspace(-1, 1, 3)` with `np.exp(nodes)`).
+- **Computed binary64 matrix infinity norm (`NU-D030`, `NU-D036`)**: The pivot-threshold comparison `|pivot| <= singular_tol * ||A||_inf` is exact for its supplied binary64 operands, including the computed binary64 norm `||A||_inf`; the computed row-sum norm itself still reflects standard binary64 summation rounding.
+- **Defensive read-only NumPy views (`NU-D036`)**: Returned arrays are freshly copied and marked `writeable = False` to guard against accidental caller mutation, not as tamper-proof immutability.
+- **Finite-precision residual diagnostic**: `residual(A, x, b)` evaluates `b - A @ x` in binary64; a computed zero residual does not constitute an exact-arithmetic certificate on extreme-scale or severely ill-conditioned systems.
+- **No arbitrary-precision production solvers**: Production linear-algebra and interpolation routines operate in IEEE-754 binary64 (with narrow integer-significand validation predicates); exact `fractions.Fraction` and `mpmath` are confined strictly to verification tests and experiments.
+
+## M03 Explicit Fixed-Step ODE Limitations
+- **Fixed-Step Only**: No adaptive step-size control, embedded error estimators (RK45/DOP853), dense output, or event detection.
+- **Explicit Only (Stiffness)**: Bounded stability regions ($[-2, 0]$ for Euler/RK2, $[-2.785, 0]$ for RK4) make explicit methods inefficient on stiff ODEs.
+- **Non-Symplectic**: Explicit Runge-Kutta methods exhibit secular energy drift on long-time conservative/Hamiltonian systems.
+- **Real Scalar / 1D Vector States Only**: Complex states, multi-dimensional tensor states, and matrix ODEs are intentionally out of scope.
+
+## M03-R1 Verification Environment Note
+
+During the `NUMERION-M03-R1` session, live execution on the Windows 11 host (`Python 3.13.17`) was blocked by remote desktop bridge disconnection (`REMOTE_TOOL_DEVICE_UNREACHABLE`). All Linux verification gates (197 unittest tests, 23/23 mutation campaign, 12/12 scientific experiments, extended benchmarks, Matplotlib figures, 11/11 repo/wheel/sdist parity, 9/9 frozen M01/M02 files, and isolated wheel/sdist smoke tests) executed live, and the hardened 29-stage `verification/verify_m03_windows.ps1` is provided ready for direct Windows 11 execution.
+
+## M04 Scientific Studio & Educational Scope Limitations
+- **Illustrative Case Studies**: The RC circuit, synthetic sensor calibration, and lumped 4-node thermal network use illustrative parameters or synthetic analytical data—never physical lab measurements or certified engineering tools.
+- **No Built-In Event Detection or Denoising**: Root finding on interpolated ODE trajectories combines discretization and interpolation errors; high-degree polynomial interpolation of noisy readings amplifies noise and is not a statistical denoising or regression method.
+- **Platform Rendering & Dependency Ranges**: Passing verification on one tested Python/NumPy/Matplotlib environment does not prove bit-for-bit identical PNG/SVG rendering or exhaustive compatibility across every declared dependency version.

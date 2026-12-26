@@ -1,0 +1,90 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "numerion"
+version = "0.5.0.dev0"
+description = "Educational numerical methods and scientific computation library with explicit classical algorithms, floating-point diagnostics, and the NUMERION Scientific Studio."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [
+    { name = "Ashwin Vibhuti" },
+]
+keywords = [
+    "numerical-methods",
+    "scientific-computing",
+    "root-finding",
+    "numerical-integration",
+    "linear-algebra",
+    "lu-factorization",
+    "polynomial-interpolation",
+    "barycentric-interpolation",
+    "convergence-analysis",
+    "ode-solvers",
+    "runge-kutta",
+    "jupyter",
+    "education",
+]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Typing :: Typed",
+]
+dependencies = [
+    "numpy>=2.1,<3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "build>=1.2",
+]
+verify = [
+    "pytest>=8.0",
+    "hypothesis>=6.100",
+    "mpmath>=1.3",
+    "scipy>=1.14",
+    "coverage>=7.6",
+    "pillow>=10.0",
+]
+edu = [
+    "matplotlib>=3.9",
+    "mpmath>=1.3",
+    "pillow>=10.0",
+    "jupyterlab>=4.2",
+    "ipykernel>=6.29",
+    "nbformat>=5.10",
+    "nbclient>=0.10",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["numerion*"]
+
+[tool.setuptools.package-data]
+numerion = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]

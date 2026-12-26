@@ -1,0 +1,240 @@
+{
+  "schema_version": "1.0",
+  "authority": "NUMERION Command 18 (M05-R1) canonical binding definitions",
+  "m04_gates": [
+    {
+      "id": "G01",
+      "definition": "Authoritative baseline integrity."
+    },
+    {
+      "id": "G02",
+      "definition": "Computational source freeze."
+    },
+    {
+      "id": "G03",
+      "definition": "Public API preservation."
+    },
+    {
+      "id": "G04",
+      "definition": "Documentation signature accuracy."
+    },
+    {
+      "id": "G05",
+      "definition": "Optional dependency correctness."
+    },
+    {
+      "id": "G06",
+      "definition": "Runtime dependency isolation."
+    },
+    {
+      "id": "G07",
+      "definition": "Complete notebook inventory."
+    },
+    {
+      "id": "G08",
+      "definition": "Independent fresh-kernel notebook execution."
+    },
+    {
+      "id": "G09",
+      "definition": "Notebook execution failure detection."
+    },
+    {
+      "id": "G10",
+      "definition": "Mathematical notebook correctness."
+    },
+    {
+      "id": "G11",
+      "definition": "Applied case-study correctness."
+    },
+    {
+      "id": "G12",
+      "definition": "Scientific visualization reproducibility."
+    },
+    {
+      "id": "G13",
+      "definition": "Documentation quality and internal navigation."
+    },
+    {
+      "id": "G14",
+      "definition": "Executable documentation examples."
+    },
+    {
+      "id": "G15",
+      "definition": "Historical test and regression preservation."
+    },
+    {
+      "id": "G16",
+      "definition": "Genuine historical Hypothesis execution."
+    },
+    {
+      "id": "G17",
+      "definition": "Editable installation."
+    },
+    {
+      "id": "G18",
+      "definition": "Wheel and sdist construction."
+    },
+    {
+      "id": "G19",
+      "definition": "Clean runtime installations."
+    },
+    {
+      "id": "G20",
+      "definition": "Offline example and notebook execution."
+    },
+    {
+      "id": "G21",
+      "definition": "Supported-platform verification."
+    },
+    {
+      "id": "G22",
+      "definition": "Fail-closed Windows verification."
+    },
+    {
+      "id": "G23",
+      "definition": "Educational workflow resource characterization."
+    },
+    {
+      "id": "G24",
+      "definition": "Complete consolidated handoff integrity."
+    }
+  ],
+  "m05_gates": [
+    {
+      "id": "M05-G01",
+      "definition": "Authoritative baseline integrity."
+    },
+    {
+      "id": "M05-G02",
+      "definition": "Computational source freeze."
+    },
+    {
+      "id": "M05-G03",
+      "definition": "Public API and package contract preservation."
+    },
+    {
+      "id": "M05-G04",
+      "definition": "Complete historical finding inventory."
+    },
+    {
+      "id": "M05-G05",
+      "definition": "Root-finding mathematical verification."
+    },
+    {
+      "id": "M05-G06",
+      "definition": "Quadrature mathematical verification."
+    },
+    {
+      "id": "M05-G07",
+      "definition": "Linear algebra mathematical verification."
+    },
+    {
+      "id": "M05-G08",
+      "definition": "Interpolation mathematical verification."
+    },
+    {
+      "id": "M05-G09",
+      "definition": "ODE mathematical verification."
+    },
+    {
+      "id": "M05-G10",
+      "definition": "Numerical diagnostic verification."
+    },
+    {
+      "id": "M05-G11",
+      "definition": "Genuine property-based verification."
+    },
+    {
+      "id": "M05-G12",
+      "definition": "Independent differential references."
+    },
+    {
+      "id": "M05-G13",
+      "definition": "Extreme-scale and adversarial verification."
+    },
+    {
+      "id": "M05-G14",
+      "definition": "Coverage and meaningful test completeness."
+    },
+    {
+      "id": "M05-G15",
+      "definition": "Reproducible fault-sensitivity verification."
+    },
+    {
+      "id": "M05-G16",
+      "definition": "Original benchmark sweep completion."
+    },
+    {
+      "id": "M05-G17",
+      "definition": "Benchmark methodology and raw evidence."
+    },
+    {
+      "id": "M05-G18",
+      "definition": "Accuracy, cost and memory characterization."
+    },
+    {
+      "id": "M05-G19",
+      "definition": "NU-D052 graphical payload validation."
+    },
+    {
+      "id": "M05-G20",
+      "definition": "NU-D053 same-kernel provenance."
+    },
+    {
+      "id": "M05-G21",
+      "definition": "Scientific Studio full regression."
+    },
+    {
+      "id": "M05-G22",
+      "definition": "NU-D054 standalone verification tooling."
+    },
+    {
+      "id": "M05-G23",
+      "definition": "NU-D055 original acceptance matrix reconciliation."
+    },
+    {
+      "id": "M05-G24",
+      "definition": "Fail-closed verification self-tests."
+    },
+    {
+      "id": "M05-G25",
+      "definition": "Python 3.12 compatibility."
+    },
+    {
+      "id": "M05-G26",
+      "definition": "Python 3.13 compatibility."
+    },
+    {
+      "id": "M05-G27",
+      "definition": "Minimum NumPy compatibility."
+    },
+    {
+      "id": "M05-G28",
+      "definition": "Controlled offline execution."
+    },
+    {
+      "id": "M05-G29",
+      "definition": "Clean runtime installations."
+    },
+    {
+      "id": "M05-G30",
+      "definition": "Editable and educational installations."
+    },
+    {
+      "id": "M05-G31",
+      "definition": "Documentation accuracy and reproducibility."
+    },
+    {
+      "id": "M05-G32",
+      "definition": "Distribution integrity and source parity."
+    },
+    {
+      "id": "M05-G33",
+      "definition": "Complete raw evidence and archive integrity."
+    },
+    {
+      "id": "M05-G34",
+      "definition": "Zero known unresolved high-severity numerical defects."
+    }
+  ]
+}

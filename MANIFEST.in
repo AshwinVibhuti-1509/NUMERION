@@ -1,0 +1,22 @@
+include LICENSE
+include README.md
+include CHANGELOG.md
+include CONTRIBUTING.md
+include AI_DISCLOSURE.md
+include pyproject.toml
+recursive-include src/numerion *.py py.typed
+recursive-include docs *.md
+recursive-include examples *.py
+recursive-include tools *.py
+include experiments/m04/README.md
+include experiments/m04/studio_style.py
+recursive-include experiments/m04/notebooks *.ipynb
+global-exclude __pycache__ *.py[cod] .DS_Store
+prune .pytest_cache
+prune .ruff_cache
+prune .hypothesis
+prune .ipynb_checkpoints
+prune build
+prune dist
+prune experiments/m04/results
+prune experiments/m04/figures
